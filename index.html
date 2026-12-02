@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>סריקה למדפסת</title>
+<meta name="description" content="הגדרה חד-פעמית לסריקה והדפסה במדפסות המשרד, באייפון ובאנדרואיד">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shmuelan.github.io/qr/">
+<meta property="og:title" content="סריקה למדפסת 🖨️">
+<meta property="og:description" content="הגדרה חד-פעמית לסריקה והדפסה במדפסות המשרד, באייפון ובאנדרואיד">
+<meta property="og:image" content="https://shmuelan.github.io/qr/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#16843b">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    font-family: system-ui, Arial, sans-serif; color:#10261a; font-size:19px; line-height:1.55;
+    background:#b2e4af url("bg.jpg") center / cover no-repeat fixed;
+    padding:10px;
+  }
+  .card { max-width:480px; margin:0 auto; background:rgba(255,255,255,.93); border-radius:18px; padding:14px 18px 18px; box-shadow:0 4px 18px rgba(0,60,20,.18); }
+  .head { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .head img { width:78px; height:48px; object-fit:cover; border-radius:10px; flex:0 0 auto; }
+  .head span { font-size:17px; font-weight:bold; color:#16843b; }
+  h1 { font-size:25px; margin:4px 0 6px; line-height:1.3; color:#0d4f23; }
+  .lead { font-size:19px; margin:0 0 4px; }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; font-size:22px; font-weight:bold; padding:17px 12px; border-radius:14px; margin:12px 0; border:0; cursor:pointer; font-family:inherit; }
+  .go { background:#16843b; color:#fff; }
+  .store { background:#0a66c2; color:#fff; font-size:20px; }
+  .light { background:#e3f2e4; color:#0d4f23; font-size:18px; font-weight:normal; }
+  .step { display:flex; gap:10px; align-items:flex-start; margin:10px 0; }
+  .num { flex:0 0 34px; height:34px; border-radius:50%; background:#16843b; color:#fff; font-weight:bold; font-size:19px; display:flex; align-items:center; justify-content:center; }
+  .box { background:#fff8e1; border:2px solid #f2c94c; border-radius:12px; padding:12px; margin:12px 0; font-size:18px; }
+  .ok { background:#e3f2e4; border:2px solid #7cc47f; border-radius:12px; padding:12px; margin:12px 0; }
+  .url { direction:ltr; text-align:center; background:#f2f5f3; padding:10px; border-radius:10px; font-family:monospace; font-size:17px; word-break:break-all; margin:8px 0; }
+  details { margin-top:12px; border-top:1px solid #d5e3d7; padding-top:8px; }
+  summary { font-size:19px; font-weight:bold; color:#0d4f23; cursor:pointer; padding:6px 0; }
+  .outline { background:#fff; color:#16843b; border:2px solid #16843b; font-size:20px; }
+  .hidden { display:none; }
+  .edge { display:flex; align-items:center; gap:12px; }
+  .edge img { width:48px; height:48px; flex:0 0 auto; }
+  .edge h1 { margin:4px 0 6px; }
+
+  h2 { font-size:20px; margin:16px 0 4px; color:#0d4f23; }
+  hr { border:0; border-top:1px solid #d5e3d7; margin:14px 0 4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head"><img src="logo.jpg" alt=""><span>סריקה למדפסת</span></div>
+
+  <!-- Android outside Edge: one tap opens Edge -->
+  <section id="s-opening" class="hidden">
+    <div class="edge"><img src="edge.png" alt="Microsoft Edge" onerror="this.remove()"><h1>מסך הסריקה נפתח רק בדפדפן Edge</h1></div>
+    <p class="lead">לחצו על הכפתור הירוק. אם Edge לא מותקן, תועברו לחנות כדי להתקין אותו.</p>
+    <a class="btn go js-edge" href="#">פתיחה ב-Edge</a>
+    <div class="box">
+      <strong>נפתחה חנות Google Play?</strong> לחצו על <strong>"התקנה"</strong> והמתינו לסיום. אל תלחצו על "פתיחה" בחנות. חזרו לכאן בכפתור <strong>"חזרה"</strong> של הטלפון ולחצו שוב על הכפתור הירוק.
+    </div>
+  </section>
+
+  <!-- Android: returned from the store -->
+  <section id="s-back" class="hidden">
+    <div class="edge"><img src="edge.png" alt="Microsoft Edge" onerror="this.remove()"><h1>סיימתם להתקין את Edge?</h1></div>
+    <a class="btn go js-edge" href="#">כן, לפתוח ב-Edge</a>
+    <a class="btn store" href="https://play.google.com/store/apps/details?id=com.microsoft.emmx">עדיין לא, להתקנת Edge</a>
+  </section>
+
+  <!-- Android inside Edge (opened from the link): add the button + scan -->
+  <section id="s-setup" class="hidden">
+    <h1>הוספת כפתור למסך הבית</h1>
+    <p class="lead">מוסיפים פעם אחת, ומעכשיו לוחצים על הכפתור <strong>"סריקה למדפסת"</strong> במסך הבית. הוא ייפתח תמיד ב-Edge.</p>
+    <button class="btn go hidden" id="installBtn">הוספה למסך הבית</button>
+    <div id="manual">
+      <div class="step"><div class="num">1</div><div>לחצו על <strong>שלוש הנקודות (⋯)</strong> בתחתית המסך.</div></div>
+      <div class="step"><div class="num">2</div><div>בחרו <strong>"הוספה לטלפון"</strong>. אם האפשרות לא מופיעה, החליקו את התפריט כדי לראות אפשרויות נוספות.</div></div>
+      <div class="step"><div class="num">3</div><div>אשרו בלחיצה על <strong>"הוספה"</strong>.</div></div>
+    </div>
+    <a class="btn outline js-target" href="#">לסריקה עכשיו</a>
+  </section>
+
+  <!-- Android: button added -->
+  <section id="s-done" class="hidden">
+    <h1>הכפתור נוסף בהצלחה</h1>
+    <div class="ok">מעכשיו, כדי לסרוק, לחצו על הסמל הירוק <strong>"סריקה למדפסת"</strong> במסך הבית.</div>
+    <a class="btn go js-target" href="#">לסריקה עכשיו</a>
+  </section>
+
+  <!-- iPhone -->
+  <section id="s-ios" class="hidden">
+    <div class="edge"><img src="edge.png" alt="Microsoft Edge" onerror="this.remove()"><h1>מסך הסריקה נפתח רק בדפדפן Edge</h1></div>
+    <p class="lead">Edge כבר מותקן? לחצו על הכפתור הירוק.</p>
+    <a class="btn go" id="iosOpen" href="#">פתיחה ב-Edge</a>
+    <a class="btn store" href="https://apps.apple.com/app/id1288723196">Edge לא מותקן? להתקנה</a>
+    <p class="lead" style="font-size:17px">בסיום ההתקנה חזרו לדף הזה ולחצו על הכפתור הירוק.</p>
+    <div id="iosShortcutBox" class="hidden">
+      <hr>
+      <h2>הוספת כפתור למסך הבית</h2>
+      <p class="lead" style="font-size:17px">מוסיפים פעם אחת את הקיצור "סריקה למדפסת", ומעכשיו הסריקה נפתחת ב-Edge בלחיצה אחת.</p>
+      <a class="btn outline" id="iosShortcut" href="#">➕ הוספת הקיצור למסך הבית</a>
+    </div>
+  </section>
+
+  <details>
+    <summary>צריכים עזרה? הסבר מלא</summary>
+    <div class="step"><div class="num">1</div><div>מסך הסריקה עובד רק בדפדפן <strong>Microsoft Edge</strong>. באנדרואיד, אם הטלפון מבקש לבחור דפדפן, בחרו Edge. אם Edge לא מותקן, לחצו על הכפתור הירוק ותועברו לחנות כדי להתקין אותו.</div></div>
+    <div class="step"><div class="num">2</div><div>בסיום ההתקנה חזרו לדף הזה ולחצו על הכפתור הירוק.</div></div>
+    <div class="step"><div class="num">3</div><div>בפתיחה הראשונה Edge עשוי להציג מסכי היכרות. לחצו על <strong>"המשך"</strong> עד שהדפדפן ייפתח. אם Edge שואל אם להגדיר אותו כדפדפן ברירת המחדל, אפשר לבחור <strong>"לא עכשיו"</strong>, זה לא נדרש לסריקה.</div></div>
+    <div class="step"><div class="num">4</div><div>בכניסה הראשונה תתבקשו להתחבר עם <strong>חשבון העבודה</strong>. בפעמים הבאות בדרך כלל לא תצטרכו להתחבר שוב.</div></div>
+    <div class="step"><div class="num">5</div><div><strong>הכפתור במסך הבית נמחק?</strong> פתחו שוב את הקישור שקיבלתם והוסיפו אותו מחדש.</div></div>
+    <div class="box">
+      <strong>פתיחה ידנית:</strong> העתיקו את הכתובת, פתחו את Edge, הדביקו אותה בשורת הכתובת ולחצו "מעבר".
+      <div class="url" id="url"></div>
+      <button class="btn light" id="copyBtn">העתקת הכתובת</button>
+    </div>
+  </details>
+</div>
+
+<script>
+  // ===== Settings =====
+  var TARGET = "https://aka.ms/upcamera";   // the scan screen
+  var IOS_SHORTCUT = "https://www.icloud.com/shortcuts/0d1b71e3060a49a39b8fd86772806b20";                     // iCloud link to the iPhone shortcut (leave empty to hide the button)
+  // ====================
+
+  var ua = navigator.userAgent;
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isEdge = /EdgA\/|EdgiOS\//.test(ua);
+  var fromShortcut = new URLSearchParams(location.search).get("app") === "1" ||
+    (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+
+  // Android: opens this page in Edge (never the scan screen in Chrome). If Edge is missing, Google Play opens.
+  var EDGE_INTENT = "intent://" + location.host + location.pathname +
+                    "#Intent;scheme=https;package=com.microsoft.emmx;end";
+  // iPhone: Edge's own address prefix
+  var EDGE_IOS = TARGET.replace(/^https:\/\//, "microsoft-edge-https://");
+
+  function show(id) {
+    var s = document.querySelectorAll("section");
+    for (var i = 0; i < s.length; i++) s[i].classList.add("hidden");
+    document.getElementById(id).classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+  function setLinks(sel, href) {
+    var a = document.querySelectorAll(sel);
+    for (var i = 0; i < a.length; i++) a[i].href = href;
+  }
+  function goTarget() { location.replace(TARGET); }   // "back" will not return to this page
+
+  document.getElementById("url").textContent = TARGET;
+  setLinks(".js-edge", EDGE_INTENT);
+  setLinks(".js-target", TARGET);
+  document.getElementById("iosOpen").href = EDGE_IOS;
+  if (IOS_SHORTCUT) {
+    document.getElementById("iosShortcut").href = IOS_SHORTCUT;
+    document.getElementById("iosShortcutBox").classList.remove("hidden");
+  }
+
+  if (fromShortcut) {
+    goTarget();                 // home-screen button: straight to scanning
+  } else if (isEdge && isAndroid) {
+    show("s-setup");            // from the link in Edge: offer the button, then scan
+  } else if (isEdge) {
+    goTarget();                 // Edge on iPhone: straight to scanning
+  } else if (isAndroid) {
+    show("s-opening");          // Chrome or another browser: one tap opens Edge
+  } else if (isIOS) {
+    show("s-ios");
+  } else {
+    goTarget();                 // computer
+  }
+
+  // Android: return from the store
+  var leftPage = false;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) leftPage = true;
+    else if (leftPage && isAndroid && !isEdge && !fromShortcut) show("s-back");
+  });
+
+  // Android: add to the home screen in one tap, when Edge supports it
+  var deferred = null, installBtn = document.getElementById("installBtn"), manual = document.getElementById("manual");
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferred = e;
+    installBtn.classList.remove("hidden"); manual.classList.add("hidden");
+  });
+  installBtn.addEventListener("click", function () {
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function (r) {
+      deferred = null;
+      if (r.outcome !== "accepted") { installBtn.classList.add("hidden"); manual.classList.remove("hidden"); }
+    });
+  });
+  window.addEventListener("appinstalled", function () { show("s-done"); });
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var btn = this;
+    function done() { btn.textContent = "הכתובת הועתקה ✓"; }
+    function fallback() {
+      var t = document.createElement("textarea"); t.value = TARGET; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(TARGET).then(done, fallback);
+    else fallback();
+  });
+</script>
+</body>
+</html>
